@@ -13,12 +13,6 @@ import { plainLeftClick } from '../../lib/section-path'
 import { COMPANY_NAME, COMPANY_NIP, INSTAGRAMS, TIKTOK } from '../../lib/seo'
 import { VENUES } from '../../lib/venues'
 
-/** Gmail compose. `view=cm` opens the draft; `fs=1` makes it the whole tab. */
-function franchiseComposeHref(to: string, subject: string) {
-  const params = new URLSearchParams({ view: 'cm', fs: '1', to, su: subject })
-  return `https://mail.google.com/mail/?${params}`
-}
-
 const linkClass =
   'text-[var(--cs-ice)] transition-colors hover:text-[var(--cs-gold)] focus-visible:text-[var(--cs-gold)] focus-visible:outline-none'
 
@@ -94,7 +88,7 @@ function FranchiseBand() {
   return (
     <a
       ref={ref}
-      href={franchiseComposeHref(t('basement.franchiseMail'), t('basement.franchiseSubject'))}
+      href="https://franchise.primelounge.club/"
       target="_blank"
       rel="noreferrer"
       className={`${franchiseBandClass}${live ? ' cs-gold-live' : ''}`}
