@@ -27,7 +27,7 @@ jobs:
       - run: |
           mkdir staging
           cp -a dist staging/dist
-          cp -a src/site/copy staging/copy
+          cp -a img staging/dist/img
 
       - name: Publish dist to deploy
         uses: JamesIves/github-pages-deploy-action@v4
