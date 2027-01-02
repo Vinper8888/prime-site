@@ -26,8 +26,8 @@ jobs:
       - run: pnpm build
       - run: |
           mkdir staging
-          cp -a dist staging/dist
-          cp -a img staging/dist/img
+          cp -a dist/. staging/
+          cp -a img staging/img
 
       - name: Publish dist to deploy
         uses: JamesIves/github-pages-deploy-action@v4
@@ -36,5 +36,5 @@ jobs:
           branch: deploy
           clean: true
           clean-exclude: |
-            dist/img/
+            img/
           force: false

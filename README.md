@@ -75,10 +75,9 @@ Franchise opens a Gmail draft to `franchise@primelounge.club`. Clicking the addr
 
 Every push to `main` runs `.github/workflows/publish.yml`. It builds the site and publishes it to the `deploy` branch:
 
-- `dist/` — the site to serve
-- `dist/img/` — the hosted images, kept between builds
-- `copy/` — a copy of `src/site/copy`
+- the contents of the build output are published at the branch root, ready to serve directly
+- `img/` — the hosted images, kept between builds
 
-Production hosting is Plesk. Serve `dist` as the site root. `public/.htaccess` is copied into `dist` and handles redirects, section paths, and the 404 page on Apache. `vercel.json` has the matching rules for Vercel previews.
+Production hosting is Plesk. Set the document root to `primelounge.club/dist`, where Plesk deploys the root of the `deploy` branch. `public/.htaccess` is copied into the build output and handles redirects, section paths, and the 404 page on Apache. `vercel.json` has the matching rules for Vercel previews.
 
 To refresh the hosted images, follow [Redeploy the img folder](docs/redeploy-img.md).
